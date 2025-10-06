@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GST Calculator</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f9ff;
+        text-align: center;
+        margin: 0;
+        padding: 40px;
+    }
+    .container {
+        background-color: #d9f6ff;
+        width: 350px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+        color: #0066ff;
+        margin-bottom: 20px;
+    }
+    input, select {
+        width: 80%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        text-align: center;
+    }
+    button {
+        background-color: #0066ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+    button:hover {
+        background-color: #004bcc;
+    }
+    #result {
+        margin-top: 15px;
+        font-weight: bold;
+        color: #333;
+        line-height: 1.8;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>GST Calculator</h2>
+
+    <label>Amount:</label><br>
+    <input type="number" id="amount" placeholder="Enter amount"><br>
+
+    <label>GST (%):</label><br>
+    <select id="gst">
+        <option value="">Select GST %</option>
+        <option value="3">3%</option>
+        <option value="5">5%</option>
+        <option value="12">12%</option>
+        <option value="18">18%</option>
+        <option value="28">28%</option>
+    </select><br>
+    <div id="result"></div>
+
+    <button id="reset">Reset</button>
+</div>
+<script>
+$(document).ready(function(){
+    function calculateGST() {
+        let amount = parseFloat($("#amount").val());
+        let gst = parseFloat($("#gst").val());
+
+        if (isNaN(amount) || isNaN(gst)) {
+            $("#result").html("");
+            return;
+        }
+
+        let gstAmount = (amount * gst) / 100;
+        let total = amount + gstAmount;
+
+        $("#result").html(
+            "Actual Amount: " + amount.toFixed(2) + "<br>" +
+            "GST: " + gstAmount.toFixed(2) + "<br>" +
+            "Total: " + total.toFixed(2)
+        );
+    }
+    $("#amount").keyup(function() {
+        calculateGST();
+    });
+    $("#gst").change(function() {
+        calculateGST();
+    });
+    $("#reset").click(function() {
+        $("#amount").val("");
+        $("#gst").val("");
+        $("#result").html("");
+    });
+});
+</script>
+
+</body>
+</html>
